@@ -27,7 +27,8 @@ _zsh_title_update() {
 	else
 		title=${(%):-%(4~|…/%3~|%~)}
 	fi
-	builtin print -rnu "$ZSH_TITLE_FD" -- $'\e]2;'"$title"$'\a' 2>/dev/null || return 0
+	# OSC 0 also resets the icon title, which WezTerm prefers after NeoMutt sets it.
+	builtin print -rnu "$ZSH_TITLE_FD" -- $'\e]0;'"$title"$'\a' 2>/dev/null || return 0
 }
 
 builtin typeset -ag precmd_functions preexec_functions

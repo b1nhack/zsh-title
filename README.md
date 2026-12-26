@@ -2,7 +2,7 @@
 
 [简体中文](README.zh-CN.md)
 
-Sets the terminal window or tab title in interactive zsh 5.1+ using OSC 2.
+Updates the terminal window or tab title in interactive zsh 5.1+.
 
 | When | Title | Example |
 | --- | --- | --- |
@@ -46,6 +46,8 @@ Run `zsh-title-unload` to restore the directory title and stop updates in the cu
 
 ## Compatibility
 
-The terminal must support OSC 2. Other title hooks can overwrite the title. In kitty, add `no-title` to `shell_integration` in `kitty.conf` if you want this plugin to manage titles. With Oh My Zsh, set `DISABLE_AUTO_TITLE=true` before loading it.
+The plugin uses OSC 0 to update both the window and icon titles so WezTerm tabs don't keep showing `Mail` after NeoMutt exits.
+
+Other title hooks can overwrite the title. In kitty, add `no-title` to `shell_integration` in `kitty.conf` if you want this plugin to manage titles. With Oh My Zsh, set `DISABLE_AUTO_TITLE=true` before loading it.
 
 Adapted from [kitty’s zsh integration](https://github.com/kovidgoyal/kitty/blob/master/shell-integration/zsh/kitty-integration), © Kovid Goyal. [GPL-3.0](LICENSE).

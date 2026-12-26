@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-在交互式 zsh 5.1+ 中通过 OSC 2 更新终端窗口或标签页标题。
+在交互式 zsh 5.1+ 中更新终端窗口或标签页标题。
 
 | 场景 | 标题 | 示例 |
 | --- | --- | --- |
@@ -46,6 +46,8 @@ source ~/.config/zsh/plugins/zsh-title/zsh-title.plugin.zsh
 
 ## 兼容性
 
-终端需要支持 OSC 2。其他标题钩子可能覆盖本插件设置的标题。若希望由本插件管理 kitty 的标题，请在 `kitty.conf` 的 `shell_integration` 中加入 `no-title`。使用 Oh My Zsh 时，请在加载它之前设置 `DISABLE_AUTO_TITLE=true`。
+插件通过 OSC 0 同时更新窗口标题和图标标题，避免退出 NeoMutt 后 WezTerm 标签页仍显示 `Mail`。
+
+其他标题钩子可能覆盖本插件设置的标题。若希望由本插件管理 kitty 的标题，请在 `kitty.conf` 的 `shell_integration` 中加入 `no-title`。使用 Oh My Zsh 时，请在加载它之前设置 `DISABLE_AUTO_TITLE=true`。
 
 改编自 [kitty 的 zsh 集成](https://github.com/kovidgoyal/kitty/blob/master/shell-integration/zsh/kitty-integration)，© Kovid Goyal。采用 [GPL-3.0](LICENSE) 许可。
